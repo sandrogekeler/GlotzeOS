@@ -36,4 +36,4 @@ them on the PC and the TV, come before features (Sandro, 2026-11-12).
 - [ ] A custom boot animation. System-level: may need root or may be impossible
       on the target TV. Research per model before promising anything.
 - [ ] Clock or weather on the home screen. Weather needs the network, which is
-      an ADR first (see the no-network rule in `agent_docs/CLAUDE.md`).
+      an ADR first (see the no-network rule in `AGENTS.md`).
