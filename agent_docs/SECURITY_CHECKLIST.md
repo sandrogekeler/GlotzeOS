@@ -18,7 +18,7 @@ The threat surface of this project and how each part is held. Pair with
 - [ ] Apps are opened only through `PackageManager`'s launch intents for a
       listed package, never from a string a user or another app supplied.
 - [ ] No `INTERNET` permission, so nothing reaches the network
-      (`agent_docs/CLAUDE.md`, architecture rules).
+      (`AGENTS.md`, architecture rules).
 
 ## S2. Credentials and secrets
 

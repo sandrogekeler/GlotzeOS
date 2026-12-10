@@ -8,6 +8,10 @@ It is an app, not an operating system: it runs on the TV's own Android and
 cannot change what happens below it (boot animation, power-off). See
 `docs/adr/0001-native-compose-launcher.md`.
 
+Rules shared with other projects are in `.claude/rules/`. An agent that does
+not load that directory itself reads `working.md`, `writing.md` and
+`simplicity.md` there before starting.
+
 ## Stack
 
 - Kotlin 2.4, built-in Kotlin of AGP 9.4 (no `kotlin-android` plugin)
@@ -76,6 +80,9 @@ python3 tools/tv.py --help       # TV and emulator: connect, install, startup, h
 Needs JDK 17 or newer and the Android SDK (`ANDROID_HOME`, or `sdk.dir` in
 `local.properties`). Android Studio sets both up.
 
+Before calling a task done, run `python3 .claude/suite-check.py`. A check it
+reports as skipped did not pass.
+
 Day-to-day iteration: see `docs/testing.md`. JVM tests for behaviour, Compose
 Preview for layout, the Android TV emulator (`tools/tv.py emulator`) for real
 apps, the TV for anything about speed. Sandro's PC is Windows: dev tooling is
@@ -102,26 +109,15 @@ a priority (`p0`-`p3`) label. Close issues from the pull request with
 
 ## Files that come from the template
 
-This repo was created from sandrogekeler/AllesSandro and is kept in step with it
-by Renovate (`.copier-answers.yml` records the version). Two kinds of file:
-
-- **Locked** (re-applied on every template update): `.claude/suite-*.py`,
-  `.github/workflows/{codeql,scorecard,pr-labelled,labels,template-guard}.yml`
-  and the optional `claude.yml`, `.github/scripts/release-notes.py` and
-  `.github/scripts/changelog-section.py`. Do not edit them here: change
-  AllesSandro instead. A local edit is kept but shows up as a merge conflict on
-  the next template update.
-- **Seeded** (created once, owned by this repo): everything else, including
-  this file and `.github/workflows/ci.yml`.
-
-A template-update PR with `<<<<<<< before updating` markers: see
-`.claude/rules/template-files.md`.
+Some files are owned by sandrogekeler/AllesSandro and must not be edited here:
+`.claude/rules/template-files.md` lists them.
 
 ## Do not
 
 - Commit secrets, `.env` files, keystores or `local.properties`.
 - Edit generated files, the Gradle wrapper or lockfiles by hand; regenerate them.
 - Build a feature from a later roadmap section before the current one is done.
+- Add a dependency without reading `agent_docs/DEPENDENCIES.md`.
 
 ## Deeper rules, loaded on demand
 
