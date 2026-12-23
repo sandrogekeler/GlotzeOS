@@ -97,15 +97,8 @@ a priority (`p0`-`p3`) label. Close issues from the pull request with
 
 ## Commits & pull requests
 
-- One pull request per piece of work, never one per tweak. Its `## Changelog`
-  section gives each change a line (`- feature: ...`, `- fix: ...`,
-  `- chore: ...`). Split only for risk, an independent revert or a different
-  release.
-- Changelog lines and titles are public release-notes copy: imperative,
-  sentence case, no trailing period, no em dashes.
-- Every pull request needs an `area:` label, plus a `type:` label when it has
-  no Changelog section, before it can merge (the `pr-labelled` status). Which
-  type: see `.github/pull_request_template.md`.
+Follow `CONTRIBUTING.md`: one pull request per piece of work, a `## Changelog`
+line per change, an `area:` label.
 
 ## Files that come from the template
 
